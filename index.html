@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Многоязычный сайт</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      text-align: center;
+    }
+    .lang-switch {
+      margin: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      background-color: #007cba;
+      color: white;
+      border: none;
+      border-radius: 5px;
+    }
+    .lang-switch:hover {
+      background-color: #005a87;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Кнопка переключения языка -->
+  <button id="langSwitch" class="lang-switch">Переключить язык</button>
+
+  <!-- Контент на двух языках -->
+  <div id="content">
+    <h1 class="en">Hello, world!</h1>
+    <h1 class="ru">Привет, мир!</h1>
+
+    <p class="en">This is a simple multilingual website.</p>
+    <p class="ru">Это простой многоязычный сайт.</p>
+
+    <p class="en">The language changes with one click.</p>
+    <p class="ru">Язык меняется одним кликом.</p>
+  </div>
+
+  <script>
+    // Получаем элементы
+    const langSwitch = document.getElementById('langSwitch');
+    const content = document.getElementById('content');
+    const elements = content.querySelectorAll('*');
+
+    // Функция для установки языка
+    function setLanguage(lang) {
+      elements.forEach(el => {
+        if (el.classList.contains('en')) el.style.display = lang === 'en' ? 'block' : 'none';
+        if (el.classList.contains('ru')) el.style.display = lang === 'ru' ? 'block' : 'none';
+      });
+
+      // Меняем текст кнопки
+      langSwitch.textContent = lang === 'en' ? 'Switch to Russian' : 'Переключить на английский';
+
+      // Сохраняем выбор в localStorage
+      localStorage.setItem('preferredLanguage', lang);
+    }
+
+    // Определяем язык при загрузке
+    const savedLang = localStorage.getItem('preferredLanguage');
+    const userLang = savedLang || navigator.language.startsWith('ru') ? 'ru' : 'en';
+
+    // Устанавливаем язык
+    setLanguage(userLang);
+
+    // Обработчик клика по кнопке
+    langSwitch.addEventListener('click', () => {
+      const currentLang = localStorage.getItem('preferredLanguage') || 'en';
+      const newLang = currentLang === 'en' ? 'ru' : 'en';
+      setLanguage(newLang);
+    });
+  </script>
+</body>
+</html>
